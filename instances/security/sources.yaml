@@ -119,3 +119,15 @@ rss:
   - Security Digest
   - AI Security Digest
   - AI News
+- name: Wired - AI
+  url: https://www.wired.com/feed/tag/ai/latest/rss
+  digests:
+  - Security Digest
+  - AI Security Digest
+  - AI News
+- name: Wited - Security
+  url: https://www.wired.com/feed/category/security/latest/rss
+  digests:
+  - Security Digest
+  - AI Security Digest
+  - AI News
