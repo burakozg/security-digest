@@ -553,7 +553,7 @@ changed, and picks up `config.yaml`/`.env` changes for free -- a container is
 
 Neither instance has a LAN address of its own. Both join `homelab-internal`, a
 plain bridge shared with Traefik, and are reached only through Traefik's
-`security-digest.servers.zou` / `news-digest.servers.zou` routes -- **not**
+`security-digest.example.lan` / `news-digest.example.lan` routes -- **not**
 `http://<nas host>:8089/` from the manual-CLI instructions above, and not a
 qnet IP. `./deploy check` probes each instance from the NAS itself over
 `homelab-internal`, by asking Traefik's own container to reach it by name --

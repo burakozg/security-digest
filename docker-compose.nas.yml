@@ -43,8 +43,8 @@
 # Neither instance has a LAN address of its own any more — part of the
 # central-login migration (see homelab-auth/README.md). Both join
 # homelab-internal, a plain bridge shared with Traefik via `docker network
-# connect`, and are reached only through Traefik's security-digest.servers.zou
-# / news-digest.servers.zou routes. Each instance's own DIGEST_ADMIN_TOKEN
+# connect`, and are reached only through Traefik's security-digest.example.lan
+# / news-digest.example.lan routes. Each instance's own DIGEST_ADMIN_TOKEN
 # check has been removed from the app entirely: Traefik's forwardAuth gates
 # /admin* before either container ever sees the request, including the page
 # shell itself (GET /admin used to have no auth dependency at all — a real
