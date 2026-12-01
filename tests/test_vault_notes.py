@@ -208,6 +208,6 @@ def test_our_canonical_rule_matches_podcast_digests():
         "Volt Typhoon", "volt typhoon", "Mandiant Inc.", "The Shadow Brokers",
         "Modbus.", "CVE-2026-01234", "cve 2026 1234", "Hugging Face",
         "HuggingFace", "Shiny Hunters", "ShinyHunters", "Threat Locker",
-        "ThreatLocker", "Anthropic", "", "A" * 80,
+        "ThreatLocker", "DEF CON", "DEFCON", "Anthropic", "", "A" * 80,
     ):
         assert ours_canonical(name) == theirs(name), name

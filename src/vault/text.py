@@ -143,6 +143,7 @@ _TRAILING = re.compile(r"[\s,]+(inc|inc\.|llc|ltd|ltd\.|corp|corp\.|gmbh|plc)$",
 #: (and `podcast_agent/entities.py`'s) about why all three copies have to move
 #: together.
 _ALIASES = {
+    "defcon": "def con",
     "huggingface": "hugging face",
     "shiny hunters": "shinyhunters",
     "threat locker": "threatlocker",
