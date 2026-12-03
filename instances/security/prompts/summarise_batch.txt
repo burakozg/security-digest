@@ -1,7 +1,7 @@
 Target reader: Security Consultant (strategic, advisory focus). Prioritise business impact, trends, and strategic implications. De-prioritise operational/tactical content.
 
 For each item provide three things:
-- summary: 1-2 sentences. Focus on why it matters to a consultant — not technical CVE details or granular threat actor specifics.
+- summary: 1-2 sentences, always in English even when the item is in another language (e.g. Swedish). Focus on why it matters to a consultant — not technical CVE details or granular threat actor specifics.
 - domain: which subject area the item belongs to — exactly one of security | ai_security | ai_ml
 - category: what kind of content it is — exactly one of news | thought_leadership | methods | other | exclude
 

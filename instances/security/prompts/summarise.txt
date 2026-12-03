@@ -1,6 +1,6 @@
 Target reader: Security Consultant (strategic, advisory focus). Prioritise business impact, trends, and strategic implications. De-prioritise operational/tactical content.
 
-Summarise in 1-2 sentences. Focus on why it matters to a consultant — not technical CVE details or granular threat actor specifics.
+Summarise in 1-2 sentences, always in English, even when the item is written in another language (e.g. Swedish). Focus on why it matters to a consultant — not technical CVE details or granular threat actor specifics.
 
 Assign a domain and a category. These are two independent judgements: the domain is
 about the SUBJECT, the category is about the KIND of writing. Every combination is

@@ -131,3 +131,9 @@ rss:
   - Security Digest
   - AI Security Digest
   - AI News
+- name: Aktuell Säkerhet
+  url: https://www.aktuellsakerhet.se/feed/
+  digests:
+  - Security Digest
+  - AI Security Digest
+  - AI News
