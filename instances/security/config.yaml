@@ -14,7 +14,10 @@ sources:
   content_similarity_threshold: 0.85
 llm:
   provider: openrouter
-  model: qwen/qwen3.7-flash
+  model: qwen/qwen3.7-flash   # used when the manager is unreachable and has never answered
+  manager:
+    app: security-digest/security
+    task: digest
   temperature: 0.3
   batch_size: 8
   # Two independent judgements per item. `categories` is the section it sits in;

@@ -326,3 +326,29 @@ def test_a_broken_health_database_never_fails_the_fetch(monkeypatch, caplog):
 
     assert len(items) == 1
     assert "the fetch itself was fine" in caplog.text
+
+
+def _managed_config(tmp_path):
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text(
+        "rss: []\nllm:\n  provider: openrouter\n  model: local/model\n"
+        "  manager:\n    app: security-digest/news\n    task: digest\n"
+    )
+    return cfg
+
+
+def test_load_config_takes_the_model_from_the_manager(tmp_path):
+    answer = {"profile": "p", "source": "manager", "chain": [{"provider": "openrouter", "model": "vendor/central"}]}
+    with patch("src.fetcher.resolve_llm", return_value=answer):
+        assert load_config(_managed_config(tmp_path))["llm"]["model"] == "vendor/central"
+
+
+def test_load_config_keeps_its_own_model_when_the_manager_has_no_answer(tmp_path):
+    with patch("src.fetcher.resolve_llm", return_value=None):
+        assert load_config(_managed_config(tmp_path))["llm"]["model"] == "local/model"
+
+
+def test_load_config_ignores_a_provider_this_app_cannot_use(tmp_path):
+    answer = {"profile": "p", "source": "cache", "chain": [{"provider": "local", "model": "kokoro"}]}
+    with patch("src.fetcher.resolve_llm", return_value=answer):
+        assert load_config(_managed_config(tmp_path))["llm"]["model"] == "local/model"

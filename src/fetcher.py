@@ -12,6 +12,7 @@ import yaml
 
 from src import feed_health
 from src.feed_health import EMPTY, ERROR, OK, error_detail
+from src.llm_client import resolve as resolve_llm
 from src.recipients import derive_digests, normalise_users, warn_on_unknown_recipients
 from src.retry import retry
 from src.routing import apply_feed_routing, warn_on_cross_feed_clustering
@@ -210,6 +211,24 @@ def load_config(config_path: str | Path = "config.yaml") -> dict[str, Any]:
                 llm_cfg = llm_data.get("llm", llm_data)
                 if isinstance(llm_cfg, dict) and llm_cfg:
                     config["llm"] = {**config.get("llm", {}), **llm_cfg}
+
+    # Central model registry (homelab llm-manager). When `llm.manager` names this
+    # instance's app and task, the registry's answer replaces provider/model -- it
+    # outranks llm_overrides.yaml, which is what the admin panel writes -- so one
+    # edit there moves every app doing the same kind of work. Unreachable manager:
+    # last cached answer; never answered: the config above stands.
+    managed = (config.get("llm") or {}).get("manager")
+    if isinstance(managed, dict) and managed.get("app") and managed.get("task"):
+        answer = resolve_llm(managed["app"], managed["task"], base / "data")
+        step = (answer or {}).get("chain", [{}])[0]
+        if step.get("provider") in ("openrouter", "mistral") and step.get("model"):
+            config["llm"] = {**config["llm"], "provider": step["provider"], "model": step["model"]}
+            if step.get("params", {}).get("temperature") is not None:
+                config["llm"]["temperature"] = step["params"]["temperature"]
+            log.info("LLM from %s: %s / %s (profile %s)", answer["source"], step["provider"], step["model"], answer.get("profile"))
+        elif answer:
+            log.warning("LLM manager chose %s / %s, which this app cannot use; keeping %s",
+                        step.get("provider"), step.get("model"), config["llm"].get("model"))
 
     # Load delivery overrides from writable file (real from/to addresses live
     # here instead of the git-tracked config, same reasoning as llm_overrides

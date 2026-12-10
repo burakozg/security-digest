@@ -17,7 +17,10 @@ sources:
   max_age_days: 7
 llm:
   provider: openrouter
-  model: qwen/qwen3.7-flash
+  model: qwen/qwen3.7-flash   # used when the manager is unreachable and has never answered
+  manager:
+    app: security-digest/news
+    task: digest
   temperature: 0.3
   batch_size: 8
   categories:
