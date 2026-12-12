@@ -407,6 +407,18 @@ for `PathPrefix('/admin')` and `Path('/run')` before a request ever reaches
 here. `/status` and the other read-only endpoints remain open by design,
 unchanged.
 
+### Which model: the homelab LLM manager
+
+When `llm.manager` names an `app` and `task` (both instances set it, e.g.
+`security-digest/news` + `digest`), `load_config` takes `llm.provider` and
+`llm.model` from [`llm-manager`](https://github.com/burakozg/homelab/tree/main/llm-manager), one registry that maps kinds of AI work to models for every
+app. It outranks `data/llm_overrides.yaml`, which is what the admin panel writes, so
+while the manager answers the panel's model choice is ignored. It is asked each time
+the config loads; manager down means the last answer cached in `data/`, then the
+`llm.model` in `config.yaml`, which is kept as that fallback. Without
+`LLM_MANAGER_URL` it does nothing. Code: `load_config` in `src/fetcher.py`;
+`src/llm_client.py` is a vendored copy.
+
 ## Running tests
 
 ```bash

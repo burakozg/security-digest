@@ -17,7 +17,7 @@ sources:
   max_age_days: 7
 llm:
   provider: openrouter
-  model: qwen/qwen3.7-flash   # used when the manager is unreachable and has never answered
+  model: mistralai/mistral-small-3.2-24b-instruct   # used when the manager is unreachable and has never answered
   manager:
     app: security-digest/news
     task: digest

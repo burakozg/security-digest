@@ -137,3 +137,15 @@ rss:
   - Security Digest
   - AI Security Digest
   - AI News
+- name: NCSC UK
+  url: https://www.ncsc.gov.uk/api/1/services/v1/blog-post-rss-feed.xml
+  digests:
+  - Security Digest
+  - AI Security Digest
+  - AI News
+- name: CERT-SE
+  url: https://www.cert.se/feed/atom.xml
+  digests:
+  - Security Digest
+  - AI Security Digest
+  - AI News

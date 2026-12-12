@@ -14,7 +14,7 @@ sources:
   content_similarity_threshold: 0.85
 llm:
   provider: openrouter
-  model: qwen/qwen3.7-flash   # used when the manager is unreachable and has never answered
+  model: mistralai/mistral-small-3.2-24b-instruct   # used when the manager is unreachable and has never answered
   manager:
     app: security-digest/security
     task: digest
