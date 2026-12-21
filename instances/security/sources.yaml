@@ -190,3 +190,8 @@ rss:
   - Security Digest
   - AI Security Digest
   - AI News
+- name: SecOps Unpacked
+  url: https://blog.secops-unpacked.ai/feed
+  digests:
+  - Security Digest
+  - AI Security Digest
