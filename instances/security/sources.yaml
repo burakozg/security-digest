@@ -179,3 +179,14 @@ rss:
   - Security Digest
   - AI Security Digest
   - AI News
+- name: The Responsible AI Review
+  url: https://alexandracar.substack.com/feed
+  digests:
+  - AI Security Digest
+  - AI News
+- name: Truesec
+  url: https://www.truesec.com/feed
+  digests:
+  - Security Digest
+  - AI Security Digest
+  - AI News
